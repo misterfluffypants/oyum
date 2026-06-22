@@ -1,0 +1,19 @@
+{
+  "model_type": "sdxl_lora",
+  "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "lora_rank": 16,
+  "lora_alpha": 16,
+  "target_modules": [
+    "to_q",
+    "to_k",
+    "to_v",
+    "to_out.0"
+  ],
+  "training_images": 186,
+  "epochs": 2,
+  "image_size": 512,
+  "learning_rate": 5e-05,
+  "confidence_threshold": 0.85,
+  "trained_at": "2026-06-13T12:05:54.987318",
+  "output_file": "OTM-1.safetensors"
+}

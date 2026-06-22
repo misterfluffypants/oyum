@@ -1,0 +1,99 @@
+@use '../styles/variables' as *;
+
+.pub-footer {
+    display        : flex;
+    align-items    : center;
+    justify-content: space-between;
+    padding        : 24px 64px;
+    border-top     : 1px solid rgba($color-text, 0.08);
+    margin-top     : auto;
+
+    &__left {
+        display       : flex;
+        flex-direction: column;
+        align-items   : flex-start;
+        gap           : 12px;
+    }
+
+    &__social {
+        display: flex;
+        gap    : 16px;
+
+        a {
+            color     : rgba($color-text, 0.45);
+            transition: color 0.2s;
+            &:hover { color: $color-text; }
+        }
+    }
+
+    &__copy {
+        font-family: $font-main;
+        font-size  : 0.78rem;
+        color      : rgba($color-text, 0.35);
+    }
+
+    &__brand {
+        display       : flex;
+        flex-direction: column;
+        align-items   : flex-end;
+        gap           : 4px;
+    }
+
+    &__by {
+        font-family: $font-main;
+        font-size  : 1.1rem;
+        color      : rgba($color-text, 0.45);
+
+        em {
+            font-family: $font-signature;
+            font-style : normal;
+            font-size  : 1.3rem;
+        }
+    }
+
+    &__logo {
+        font-family   : $font-logo;
+        font-size     : 2.4rem;
+        color         : $color-text;
+        letter-spacing: 0.96px;
+        line-height   : 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .pub-footer {
+        flex-direction: column;
+        align-items   : stretch;
+        gap           : 18px;
+        padding       : 24px 16px calc(24px + env(safe-area-inset-bottom));
+        text-align    : center;
+
+        &__left  {
+            align-items: center;
+            min-width  : 0;
+        }
+
+        &__social {
+            justify-content: center;
+            flex-wrap      : wrap;
+        }
+
+        &__copy {
+            max-width : 100%;
+            line-height: 1.45;
+        }
+
+        &__brand {
+            align-items: center;
+        }
+
+        &__by {
+            font-size: 0.95rem;
+        }
+
+        &__logo {
+            font-size: clamp(1.8rem, 10vw, 2.25rem);
+            overflow-wrap: anywhere;
+        }
+    }
+}

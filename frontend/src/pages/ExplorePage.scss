@@ -1,0 +1,485 @@
+@use '../styles/variables' as *;
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// EXPLORE PAGE
+// ═══════════════════════════════════════════════════════════════════════════════
+.explore-page {
+  display       : flex;
+  flex-direction: column;
+  min-height    : 100svh;
+  background    : $color-background;
+  position      : relative;
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.explore-hero {
+  // bg image injected via inline style in JSX
+  background-color   : #101010;
+  background-size    : cover;
+  background-position: center;
+  min-height         : 380px;
+  display            : grid;
+  place-items        : center;
+  padding            : 64px 40px 80px;
+
+  &__content {
+    display      : flex;
+    flex-direction: column;
+    align-items  : center;
+    gap          : 32px;
+    width        : min(100%, 1060px);
+  }
+
+  h1 {
+    font-family   : $font-logo;
+    font-size     : clamp(2rem, 5vw, 3.4rem);
+    font-weight   : 400;
+    color         : $color-text-strong;
+    letter-spacing: 2.88px;
+    text-align    : center;
+    text-transform: uppercase;
+  }
+}
+
+// ─── Prompt bar ───────────────────────────────────────────────────────────────
+.explore-prompt {
+  display        : flex;
+  flex-direction : column;
+  width          : min(100%, 860px);
+  padding        : 8px 8px 8px 16px;
+  border         : 1px solid rgba($color-text, 0.20);
+  border-radius  : 16px;
+  background     : rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(12px);
+  transition     : border-color 0.25s ease;
+
+  &.is-focused {
+    border-color: rgba($color-text, 0.38);
+  }
+
+  &__input-row {
+    display    : flex;
+    align-items: center;
+    gap        : 12px;
+    min-height : 48px;
+  }
+
+  // Always rendered — max-height drives the smooth slide-in/out
+  &__footer {
+    display    : flex;
+    align-items: center;
+    gap        : 8px;
+    max-height : 0;
+    overflow   : hidden;
+    opacity    : 0;
+    padding    : 0 4px;
+    transition : max-height 0.28s ease, opacity 0.22s ease, padding 0.22s ease;
+
+    &.is-visible {
+      max-height : 60px;
+      opacity    : 1;
+      padding    : 8px 4px 6px;
+    }
+  }
+
+  &__info-chip {
+    display      : inline-flex;
+    align-items  : center;
+    padding      : 4px 10px;
+    background   : rgba($color-text, 0.08);
+    border       : 1px solid rgba($color-text, 0.14);
+    border-radius: $radius-pill;
+    font-family  : $font-main;
+    font-size    : 0.78rem;
+    font-weight  : 600;
+    color        : rgba($color-text, 0.55);
+  }
+
+  &__model-chip {
+    display      : inline-flex;
+    align-items  : center;
+    padding      : 4px 12px;
+    background   : rgba($color-primary, 0.12);
+    border       : 1px solid rgba($color-primary, 0.25);
+    border-radius: $radius-pill;
+    font-family  : $font-main;
+    font-size    : 0.80rem;
+    font-weight  : 700;
+    color        : $color-primary;
+    letter-spacing: 0.32px;
+  }
+
+  &__more {
+    margin-left  : 0;
+    background   : rgba($color-text, 0.06);
+    border       : 1px solid rgba($color-text, 0.10);
+    font-family  : $font-main;
+    font-size    : 0.82rem;
+    font-weight  : 600;
+    color        : rgba($color-text, 0.50);
+    cursor       : pointer;
+    padding      : 7px 12px;
+    border-radius: $radius-pill;
+    transition   : color 0.2s, background 0.2s;
+
+    &:hover {
+      color      : $color-text;
+      background : rgba($color-text, 0.06);
+    }
+  }
+
+  &__icon {
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    flex-shrink    : 0;
+    width          : 40px;
+    height         : 40px;
+    color          : rgba($color-text, 0.65);
+
+    svg { width: 26px; height: 26px; }
+  }
+
+  &__input {
+    flex       : 1;
+    min-width  : 0;
+    min-height : 44px;
+    color      : $color-text;
+    border     : none;
+    background : transparent;
+    font-family: $font-main;
+    font-size  : 1.05rem;
+    font-weight: 500;
+    resize     : none;
+    overflow   : hidden;
+    padding    : 10px 0;
+    line-height: 1.5;
+
+    &::placeholder { color: rgba($color-text, 0.45); }
+    &:focus        { outline: none; }
+  }
+
+  &__btn {
+    flex-shrink  : 0;
+    height       : 36px;
+    padding      : 0 20px;
+    background   : $color-text-strong;
+    color        : $color-background;
+    border       : none;
+    border-radius: $radius-pill;
+    font-family  : $font-main;
+    font-size    : 0.88rem;
+    font-weight  : 700;
+    letter-spacing: 0.16px;
+    cursor       : pointer;
+    transition   : background 0.2s, transform 0.15s, opacity 0.2s;
+
+    &:hover {
+      background: rgba($color-text, 0.88);
+      transform : scale(1.02);
+    }
+
+    &:disabled {
+      background: rgba($color-text, 0.22);
+      color     : rgba($color-background, 0.40);
+      cursor    : not-allowed;
+      transform : none;
+
+      &:hover { background: rgba($color-text, 0.22); transform: none; }
+    }
+
+    // inline variant: sits in __input-row, hidden when focused
+    &--inline {
+      margin-left: auto;
+    }
+  }
+
+  &.is-focused &__btn--inline {
+    opacity       : 0;
+    pointer-events: none;
+  }
+
+  &__footer &__btn {
+    margin-left: auto;
+  }
+}
+
+// ─── Community Section ────────────────────────────────────────────────────────
+.community-section {
+  flex      : 1;
+  padding   : 32px 32px 140px; // bottom padding leaves room for sticky banner
+  max-width : 1400px;
+  width     : 100%;
+  margin    : 0 auto;
+
+  &__heading {
+    margin-bottom: 20px;
+
+    h2 {
+      font-family: $font-main;
+      font-size  : 1.45rem;
+      font-weight: 700;
+      color      : $color-text-strong;
+    }
+  }
+}
+
+// ─── Community grid ───────────────────────────────────────────────────────────
+.community-grid {
+  display              : grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap                  : 6px;
+}
+
+.community-card {
+  position    : relative;
+  aspect-ratio: 1;
+  overflow    : hidden;
+  border-radius: 4px;
+  background  : #060606;
+  border: 1px solid rgba($color-text, 0.06);
+
+  img {
+    width     : 100%;
+    height    : 100%;
+    object-fit: cover;
+    display   : block;
+  }
+
+  &__hide-btn {
+    position       : absolute;
+    top            : 6px;
+    right          : 6px;
+    width          : 26px;
+    height         : 26px;
+    border-radius  : 50%;
+    background     : rgba(0, 0, 0, 0.65);
+    color          : #fff;
+    border         : none;
+    font-size      : 1.1rem;
+    line-height    : 1;
+    cursor         : pointer;
+    opacity        : 0;
+    transition     : opacity 0.2s, background 0.2s;
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    padding        : 0;
+
+    &:hover { background: rgba(180, 40, 40, 0.80); }
+  }
+
+  &:hover &__hide-btn { opacity: 1; }
+
+  &.is-skeleton {
+    background     : linear-gradient(90deg, #1a1a1a 25%, #242424 50%, #1a1a1a 75%);
+    background-size: 200% 100%;
+    animation      : skeleton-shimmer 1.4s infinite;
+    border         : none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.community-section__empty {
+  grid-column: 1 / -1;
+  text-align : center;
+  padding    : 48px 0;
+  font-family: $font-main;
+  font-size  : 0.95rem;
+  color      : rgba($color-text, 0.35);
+}
+
+// ─── Join Banner ──────────────────────────────────────────────────────────────
+.join-banner {
+  position   : sticky;
+  bottom     : 20px;
+  left       : 0;
+  right      : 0;
+  z-index    : 40;
+  display    : flex;
+  align-items: center;
+  gap        : 20px;
+  width      : min(calc(100% - 48px), 900px);
+  min-height : 74px;
+  margin     : 0 auto;
+  padding    : 16px 20px;
+  background : #d9d9d9;
+  border-radius: $radius-card;
+  box-shadow : 0 8px 32px rgba(0,0,0,0.35);
+
+  &__brand {
+    display    : flex;
+    align-items: center;
+    gap        : 8px;
+    flex-shrink: 0;
+  }
+
+  // placeholder circle for logo image
+  &__logo-placeholder {
+    width        : 36px;
+    height       : 36px;
+    border-radius: 50%;
+    background   : #bbb;
+    border       : 1px solid rgba(0,0,0,0.12);
+    flex-shrink  : 0;
+  }
+
+  &__logo-img {
+    width        : 36px;
+    height       : 36px;
+    border-radius: 50%;
+    object-fit   : cover;
+    flex-shrink  : 0;
+  }
+
+  &__logo-text {
+    font-family   : $font-logo;
+    font-size     : 1.05rem;
+    color         : #111111;
+    letter-spacing: 0.64px;
+  }
+
+  &__copy {
+    flex      : 1;
+    min-width : 0;
+
+    strong {
+      display    : block;
+      font-family: $font-main;
+      font-size  : 0.88rem;
+      font-weight: 700;
+      color      : #111111;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-family: $font-main;
+      font-size  : 0.82rem;
+      color      : #333333;
+      line-height: 1.4;
+
+      strong {
+        display     : inline;
+        font-weight : 700;
+        color       : #111111;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__btn {
+    flex-shrink  : 0;
+    min-height   : 44px;
+    padding      : 10px 20px;
+    background   : $color-primary;
+    color        : #ffffff;
+    border       : none;
+    border-radius: $radius-pill;
+    font-family  : $font-main;
+    font-size    : 0.88rem;
+    font-weight  : 700;
+    cursor       : pointer;
+    white-space  : nowrap;
+    transition   : background 0.2s, transform 0.15s;
+
+    &:hover {
+      background: $color-primary-deep;
+      transform : scale(1.03);
+    }
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .community-grid { grid-template-columns: repeat(2, 1fr); }
+  .explore-hero   { padding: 48px 20px 64px; }
+  .community-section { padding: 24px 16px 130px; }
+  .join-banner { gap: 12px; padding: 12px 14px; }
+  .join-banner__copy p { display: none; } // hide description on mobile
+}
+
+@media (max-width: 480px) {
+  .community-grid { grid-template-columns: 1fr; }
+  .explore-prompt {
+    padding: 6px 6px 6px 12px;
+
+    &__input-row {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    &__icon {
+      width : 30px;
+      height: 30px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    &__input {
+      min-height: 36px;
+      height: 36px;
+      padding: 6px 0;
+      line-height: 1.45;
+    }
+
+    &__btn {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+      line-height: 1;
+    }
+
+    &__btn--inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      margin-left: 0;
+    }
+
+    &.is-focused &__btn--inline {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &__footer {
+      padding: 0;
+
+      &.is-visible {
+        max-height: 32px;
+        opacity: 1;
+        padding: 8px 0 0;
+      }
+    }
+
+    &__model-chip,
+    &__info-chip,
+    &__footer &__btn {
+      display: none;
+    }
+
+    &__more {
+      flex: 0 0 auto;
+      margin-left: 42px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: rgba($color-text, 0.52);
+      text-align: left;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+  }
+}

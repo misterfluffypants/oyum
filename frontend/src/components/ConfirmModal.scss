@@ -1,0 +1,81 @@
+@use '../styles/variables' as *;
+
+.confirm-modal-backdrop {
+    position  : fixed;
+    inset     : 0;
+    z-index   : 500;
+    background: rgba(0, 0, 0, 0.70);
+    display   : flex;
+    align-items    : center;
+    justify-content: center;
+    padding   : 24px;
+    animation : cmFadeIn 0.15s ease;
+}
+
+.confirm-modal {
+    background   : #1e1e1e;
+    border       : 1px solid rgba($color-text, 0.12);
+    border-radius: 12px;
+    padding      : 24px;
+    max-width    : 420px;
+    width        : 100%;
+    box-shadow   : 0 16px 48px rgba(0, 0, 0, 0.60);
+    animation    : cmSlideUp 0.18s ease;
+
+    &__title {
+        font-family  : $font-main;
+        font-size    : 1.15rem;
+        font-weight  : 700;
+        color        : $color-text-strong;
+        margin-bottom: 8px;
+    }
+
+    &__message {
+        font-family  : $font-main;
+        font-size    : 0.88rem;
+        color        : rgba($color-text, 0.58);
+        line-height  : 1.55;
+        margin-bottom: 24px;
+    }
+
+    &__actions {
+        display        : flex;
+        justify-content: flex-end;
+        gap            : 8px;
+    }
+
+    &__btn {
+        padding      : 8px 20px;
+        border-radius: $radius-card;
+        font-family  : $font-main;
+        font-size    : 0.88rem;
+        font-weight  : 700;
+        cursor       : pointer;
+        transition   : background 0.18s, border-color 0.18s;
+        border       : 1px solid transparent;
+
+        &--cancel {
+            background  : transparent;
+            border-color: rgba($color-text, 0.18);
+            color       : rgba($color-text, 0.70);
+            &:hover { background: rgba($color-text, 0.07); border-color: rgba($color-text, 0.30); }
+        }
+
+        &--confirm {
+            background  : $color-primary;
+            border-color: $color-primary;
+            color       : #fff;
+            &:hover { background: $color-primary-deep; border-color: $color-primary-deep; }
+        }
+
+        &--danger {
+            background  : rgba($color-danger, 0.14);
+            border-color: rgba($color-danger, 0.40);
+            color       : $color-danger;
+            &:hover { background: rgba($color-danger, 0.24); }
+        }
+    }
+}
+
+@keyframes cmFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cmSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

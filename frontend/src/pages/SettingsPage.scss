@@ -1,0 +1,576 @@
+@use '../styles/variables' as *;
+
+.settings-page {
+  display       : flex;
+  flex-direction: column;
+  min-height    : 100svh;
+  background    : $color-background;
+}
+
+// ─── Header (reuses same pattern as CreationPage) ─────────────────────────────
+.sp-header {
+  position       : sticky;
+  top            : 0;
+  z-index        : 50;
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  height         : 56px;
+  padding        : 0 24px;
+  background     : rgba(14,14,14,0.92);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom  : 1px solid rgba($color-text,0.07);
+
+  &__left  { display:flex; align-items:center; gap:12px; }
+
+  &__back {
+    display: flex; align-items:center; justify-content:center;
+    width:44px; height:44px;
+    border:none; background:transparent;
+    color:rgba($color-text,0.65); border-radius:50%; cursor:pointer;
+    transition: color 0.2s, background 0.2s;
+    &:hover { color:$color-text; background:rgba($color-text,0.08); }
+  }
+
+  &__logo {
+    font-family:$font-logo; font-size:1.05rem;
+    color:$color-text-strong; letter-spacing:0.64px;
+  }
+
+  &__title {
+    position:absolute; left:50%; transform:translateX(-50%);
+    font-family:$font-main; font-size:1.2rem; font-weight:700;
+    color:$color-text-strong; white-space:nowrap;
+  }
+
+  &__right { display:flex; align-items:center; gap:12px; }
+
+  &__tokens {
+    display:flex; align-items:center; gap:6px;
+    padding:4px 12px; background:$color-surface-2;
+    border-radius:$radius-pill; font-family:$font-main;
+    font-size:0.88rem; font-weight:600; color:$color-text;
+  }
+
+  &__upgrade {
+    display:flex; align-items:center; gap:6px;
+    padding:8px 16px; background:$color-primary; color:#fff;
+    border:none; border-radius:$radius-pill;
+    font-family:$font-main; font-size:0.88rem; font-weight:700;
+    cursor:pointer; transition:background 0.2s, transform 0.15s;
+    &:hover { background:$color-primary-deep; transform:scale(1.02); }
+  }
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+.settings-body {
+  display: flex;
+  flex   : 1;
+  padding: 16px;
+  gap    : 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+// ─── Left menu ────────────────────────────────────────────────────────────────
+.settings-menu {
+  width        : 220px;
+  flex-shrink  : 0;
+  padding      : 16px 12px;
+  border       : 1px solid rgba($color-text,0.10);
+  border-radius: $radius-card;
+  background   : rgba(20,20,20,0.80);
+  align-self   : start;
+  position     : sticky;
+  top          : 72px;
+
+  &__heading {
+    font-family  : $font-main;
+    font-size    : 0.82rem;
+    font-weight  : 700;
+    color        : rgba($color-text,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1.28px;
+    margin-bottom: 12px;
+  }
+
+  &__item {
+    display      : flex;
+    align-items  : center;
+    gap          : 10px;
+    width        : 100%;
+    padding      : 8px 12px;
+    margin-bottom: 4px;
+    border       : 1px solid transparent;
+    border-radius: $radius-card;
+    background   : transparent;
+    color        : rgba($color-text,0.65);
+    font-family  : $font-main;
+    font-size    : 0.88rem;
+    font-weight  : 600;
+    text-align   : left;
+    cursor       : pointer;
+    transition   : background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover { background:$color-surface-2; color:$color-text; }
+
+    &.is-active {
+      border-color: $color-primary;
+      background  : rgba($color-primary,0.14);
+      color       : $color-text-strong;
+    }
+  }
+}
+
+// ─── Content area ─────────────────────────────────────────────────────────────
+.settings-content {
+  flex   : 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap    : 20px;
+  animation: fadeIn 0.35s ease;
+
+  &__title {
+    font-family: $font-main;
+    font-size  : 1.6rem;
+    font-weight: 700;
+    color      : $color-text-strong;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─── Profile card ─────────────────────────────────────────────────────────────
+.settings-profile-card {
+  display      : grid;
+  grid-template-columns: 1fr 1fr;
+  gap          : 20px;
+  padding      : 24px;
+  border       : 1px solid rgba($color-text,0.08);
+  border-radius: $radius-card;
+  background   : $color-surface;
+}
+
+.sp-field {
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+
+  label {
+    font-family: $font-main;
+    font-size  : 0.88rem;
+    font-weight: 700;
+    color      : $color-text-strong;
+  }
+
+  input {
+    width        : 100%;
+    height       : 48px;
+    padding      : 0 14px;
+    background   : $color-surface-2;
+    border       : 1px solid rgba($color-text,0.08);
+    border-radius: $radius-card;
+    color        : $color-text;
+    font-family  : $font-main;
+    font-size    : 1rem;
+    &::placeholder { color: rgba($color-text,0.35); }
+    &:focus { outline:none; border-color:rgba($color-primary,0.40); }
+  }
+}
+
+.sp-username-wrap {
+  position: relative;
+
+  &__at {
+    position : absolute;
+    top      : 50%;
+    left     : 12px;
+    transform: translateY(-50%);
+    color    : rgba($color-text,0.45);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  input { padding-left: 28px; }
+}
+
+// ─── Danger zone ──────────────────────────────────────────────────────────────
+.settings-danger {
+  padding      : 24px;
+  border       : 1px solid rgba($color-text,0.08);
+  border-left  : 4px solid $color-danger;
+  border-radius: $radius-card;
+  background   : $color-surface;
+  display      : flex;
+  flex-direction: column;
+  gap          : 8px;
+
+  h3 {
+    font-family: $font-main;
+    font-size  : 1.1rem;
+    font-weight: 700;
+    color      : $color-text-strong;
+  }
+
+  p {
+    font-family: $font-main;
+    font-size  : 0.88rem;
+    color      : rgba($color-text,0.55);
+    line-height: 1.5;
+  }
+
+  &__btn {
+    display    : flex;
+    align-items: center;
+    gap        : 8px;
+    align-self : flex-start;
+    margin-top : 8px;
+    padding    : 8px 16px;
+    background : rgba($color-danger,0.12);
+    border     : 1px solid rgba($color-danger,0.30);
+    border-radius: $radius-card;
+    color      : $color-danger;
+    font-family: $font-main;
+    font-size  : 0.88rem;
+    font-weight: 700;
+    cursor     : pointer;
+    transition : background 0.2s;
+    &:hover { background: rgba($color-danger,0.22); }
+  }
+}
+
+// ─── Billing tab: current plan card ──────────────────────────────────────────
+
+.sp-billing-plan {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  gap            : 16px;
+  padding        : 20px 22px;
+  border         : 1px solid rgba($color-text, 0.08);
+  border-radius  : $radius-card;
+  background     : $color-surface;
+
+  &__info {
+    display       : flex;
+    flex-direction: column;
+    gap           : 6px;
+
+    p {
+      font-family: $font-main;
+      font-size  : 0.85rem;
+      color      : rgba($color-text, 0.50);
+      margin     : 0;
+    }
+  }
+
+  &__cancel {
+    flex-shrink  : 0;
+    padding      : 8px 16px;
+    border       : 1px solid rgba($color-danger, 0.28);
+    border-radius: $radius-card;
+    background   : rgba($color-danger, 0.07);
+    color        : $color-danger;
+    font-family  : $font-main;
+    font-size    : 0.82rem;
+    font-weight  : 700;
+    cursor       : pointer;
+    transition   : background 0.18s;
+
+    &:hover { background: rgba($color-danger, 0.16); }
+  }
+}
+
+// Plan tier badge
+.sp-plan-badge {
+  display       : inline-block;
+  padding       : 3px 11px;
+  border-radius : $radius-pill;
+  font-family   : $font-main;
+  font-size     : 0.80rem;
+  font-weight   : 700;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+
+  &--free     { background: rgba($color-text, 0.09);        color: rgba($color-text, 0.60); }
+  &--premium  { background: rgba(98, 216, 147, 0.13);       color: #62d893; }
+  &--ultimate { background: rgba(224, 96, 96, 0.13);        color: #e06060; }
+}
+
+// ─── Billing tab: credits progress bar ───────────────────────────────────────
+
+.sp-credits-bar {
+  display       : flex;
+  flex-direction: column;
+  gap           : 9px;
+  padding       : 16px 22px;
+  border        : 1px solid rgba($color-text, 0.08);
+  border-radius : $radius-card;
+  background    : $color-surface;
+
+  &__labels {
+    display        : flex;
+    justify-content: space-between;
+    font-family    : $font-main;
+    font-size      : 0.82rem;
+    color          : rgba($color-text, 0.50);
+  }
+
+  &__track {
+    height       : 6px;
+    border-radius: $radius-pill;
+    background   : rgba($color-text, 0.09);
+    overflow     : hidden;
+  }
+
+  &__fill {
+    height       : 100%;
+    border-radius: $radius-pill;
+    background   : $color-primary;
+    transition   : width 0.55s cubic-bezier(.4,0,.2,1);
+    min-width    : 4px;
+
+    &.is-high  { background: $color-success; }
+    &.is-medium { background: #e0a840; }
+    &.is-low   { background: $color-danger; }
+  }
+}
+
+// ─── Billing tab: transaction history table ───────────────────────────────────
+
+.sp-tx-table {
+  display       : flex;
+  flex-direction: column;
+  gap           : 14px;
+  padding       : 20px 22px;
+  border        : 1px solid rgba($color-text, 0.08);
+  border-radius : $radius-card;
+  background    : $color-surface;
+
+  h3 {
+    font-family: $font-main;
+    font-size  : 0.95rem;
+    font-weight: 700;
+    color      : $color-text-strong;
+    margin     : 0;
+  }
+
+  &__empty {
+    font-family: $font-main;
+    font-size  : 0.88rem;
+    color      : rgba($color-text, 0.35);
+    margin     : 0;
+  }
+
+  &__wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width          : 100%;
+    border-collapse: collapse;
+    min-width      : 480px;
+  }
+
+  th {
+    padding       : 8px 12px;
+    text-align    : left;
+    font-family   : $font-main;
+    font-size     : 0.72rem;
+    font-weight   : 700;
+    color         : rgba($color-text, 0.38);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom : 1px solid rgba($color-text, 0.07);
+    white-space   : nowrap;
+  }
+
+  td {
+    padding     : 11px 12px;
+    font-family : $font-main;
+    font-size   : 0.86rem;
+    color       : rgba($color-text, 0.68);
+    border-bottom: 1px solid rgba($color-text, 0.04);
+    white-space : nowrap;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  tr:last-child td { border-bottom: none; }
+}
+
+// Mobile card list for transactions
+.sp-tx-cards {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-tx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid rgba($color-text, 0.08);
+  border-radius: $radius-card;
+  background: rgba($color-text, 0.03);
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba($color-text, 0.40);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  &__value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba($color-text, 0.80);
+  }
+}
+
+.sp-tx-capitalize { text-transform: capitalize; }
+
+// Status badges
+.sp-status-badge {
+  display      : inline-block;
+  padding      : 2px 9px;
+  border-radius: $radius-pill;
+  font-size    : 0.74rem;
+  font-weight  : 700;
+  text-transform: capitalize;
+
+  &--success   { background: rgba($color-success, 0.14); color: $color-success;             }
+  &--failed    { background: rgba($color-danger,  0.14); color: $color-danger;              }
+  &--cancelled { background: rgba($color-text,    0.09); color: rgba($color-text, 0.45);    }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .settings-body    { flex-direction:column; padding:12px; }
+  .settings-menu    { width:auto; position:static; }
+  .settings-profile-card { grid-template-columns:1fr; }
+}
+
+@media (max-width: 640px) {
+  .sp-header {
+    height: 64px;
+    padding: 0 14px;
+
+    &__title { display: none; }
+    &__logo { font-size: 1.55rem; }
+
+    &__tokens {
+      height: 36px;
+      padding: 0 10px;
+      background: rgba($color-text, 0.06);
+      border: 1px solid rgba($color-text, 0.10);
+    }
+
+    &__upgrade {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      font-size: 0;
+      svg { margin: 0; }
+      span { display: none; }
+    }
+  }
+
+  .settings-body {
+    padding: 10px;
+    gap: 14px;
+  }
+
+  .settings-menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+
+    &__heading { display: none; }
+
+    &__item {
+      flex-shrink: 0;
+      width: auto;
+      padding: 8px 16px;
+      margin: 0;
+      border-radius: $radius-pill;
+      background: rgba($color-text, 0.06);
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+
+      &.is-active {
+        background: rgba($color-primary, 0.14);
+        border-color: $color-primary;
+      }
+    }
+  }
+
+  .settings-content {
+    gap: 16px;
+
+    &__title {
+      font-size: 1.3rem;
+    }
+  }
+
+  .settings-profile-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .settings-danger {
+    padding: 18px;
+
+    &__btn {
+      width: 100%;
+      justify-content: center;
+      align-self: stretch;
+    }
+  }
+
+  .sp-billing-plan {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+
+    &__cancel {
+      width: 100%;
+    }
+  }
+
+  .sp-credits-bar {
+    padding: 14px 18px;
+  }
+
+  .sp-tx-table {
+    padding: 18px;
+
+    &__wrap { display: none; }
+  }
+
+  .sp-tx-cards {
+    display: flex;
+  }
+}

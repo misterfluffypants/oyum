@@ -1,0 +1,251 @@
+@use '../styles/variables' as *;
+
+.article-page {
+    min-height    : 100svh;
+    background    : $color-background;
+    color         : $color-text;
+    font-family   : $font-main;
+    display       : flex;
+    flex-direction: column;
+}
+
+// ─── Two-column layout ────────────────────────────────────────────────────────
+.article-layout {
+    display              : grid;
+    grid-template-columns: 1fr 300px;
+    gap                  : 48px;
+    max-width            : 1160px;
+    width                : 100%;
+    margin               : 0 auto;
+    padding              : 112px 40px 80px;
+    flex                 : 1;
+    align-items          : start;
+}
+
+// ─── Main content ─────────────────────────────────────────────────────────────
+.article-main {
+    display       : flex;
+    flex-direction: column;
+    gap           : 24px;
+}
+
+// Breadcrumb
+.article-breadcrumb {
+    display    : flex;
+    align-items: center;
+    gap        : 6px;
+    font-size  : 0.82rem;
+    color      : rgba($color-text, 0.45);
+
+    button {
+        background : transparent;
+        border     : none;
+        color      : rgba($color-text, 0.45);
+        cursor     : pointer;
+        font-size  : inherit;
+        padding    : 0;
+        transition : color 0.2s;
+        &:hover { color: $color-text; }
+    }
+
+    span { color: rgba($color-text, 0.30); }
+}
+
+.article-tag {
+    font-size     : 0.7rem;
+    font-weight   : 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color         : $color-primary;
+}
+
+.article-title {
+    font-family   : $font-logo;
+    font-size     : clamp(2rem, 4vw, 3.2rem);
+    font-weight   : 400;
+    color         : $color-text-strong;
+    text-transform: uppercase;
+    letter-spacing: 0.64px;
+    line-height   : 1.1;
+}
+
+.article-meta {
+    display    : flex;
+    align-items: center;
+    gap        : 10px;
+    font-size  : 0.82rem;
+
+    &__tag  { color: $color-primary; font-weight: 600; }
+    &__sep  { color: rgba($color-text, 0.25); }
+    &__date { color: rgba($color-text, 0.50); }
+}
+
+// Image placeholders
+.article-img {
+    border-radius: $radius-card;
+    width        : 100%;
+    height       : auto;
+    display      : block;
+    object-fit   : cover;
+
+    &--hero { aspect-ratio: 16 / 7; }
+}
+
+// Article body sections
+.article-section {
+    h2 {
+        font-family   : $font-main;
+        font-size     : 1.25rem;
+        font-weight   : 700;
+        color         : $color-text-strong;
+        margin-bottom : 10px;
+        scroll-margin-top: 100px;
+    }
+
+    p {
+        font-size  : 0.95rem;
+        line-height: 1.75;
+        color      : rgba($color-text, 0.70);
+    }
+
+    &__img {
+        width        : 100%;
+        height       : auto;
+        display      : block;
+        border-radius: $radius-card;
+        margin-top   : 20px;
+    }
+}
+
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
+.article-sidebar {
+    position: sticky;
+    top     : 100px;
+    display : flex;
+    flex-direction: column;
+    gap     : 24px;
+}
+
+// Table of contents
+.article-toc {
+    &__heading {
+        font-family   : $font-main;
+        font-size     : 1rem;
+        font-weight   : 700;
+        color         : $color-text-strong;
+        margin-bottom : 16px;
+    }
+
+    &__list {
+        list-style  : none;
+        border-left : 2px solid rgba($color-text, 0.12);
+        padding-left: 14px;
+        display     : flex;
+        flex-direction: column;
+        gap         : 2px;
+
+        button {
+            background : transparent;
+            border     : none;
+            color      : rgba($color-text, 0.55);
+            cursor     : pointer;
+            font-family: $font-main;
+            font-size  : 0.88rem;
+            line-height: 1.5;
+            padding    : 4px 0;
+            text-align : left;
+            transition : color 0.2s;
+
+            &:hover  { color: $color-text; }
+            &.is-active { color: $color-primary; }
+        }
+    }
+}
+
+// CTA button
+.article-sidebar__cta {
+    width        : 100%;
+    padding      : 13px 0;
+    background   : $color-primary;
+    color        : #fff;
+    border       : none;
+    border-radius: $radius-pill;
+    font-family  : $font-main;
+    font-size    : 1rem;
+    font-weight  : 700;
+    cursor       : pointer;
+    transition   : background 0.2s, transform 0.15s;
+
+    &:hover { background: $color-primary-deep; transform: scale(1.02); }
+}
+
+.article-sidebar__divider {
+    border    : none;
+    border-top: 1px solid rgba($color-text, 0.10);
+    margin    : 0;
+}
+
+// Share row
+.article-sidebar__share {
+    display    : flex;
+    align-items: center;
+    gap        : 16px;
+
+    &-label {
+        font-size  : 0.88rem;
+        font-weight: 600;
+        color      : rgba($color-text, 0.55);
+    }
+
+    &-icons {
+        display: flex;
+        gap    : 14px;
+
+        a {
+            color     : rgba($color-text, 0.45);
+            transition: color 0.2s;
+            &:hover { color: $color-text; }
+        }
+    }
+}
+
+// ─── Loading / not-found state ───────────────────────────────────────────────
+.article-loading {
+    flex       : 1;
+    display    : flex;
+    align-items: center;
+    justify-content: center;
+    font-size  : 1rem;
+    color      : rgba($color-text, 0.45);
+    padding    : 120px 24px;
+}
+
+@media (max-width: 860px) {
+    .article-layout {
+        grid-template-columns: 1fr;
+        padding              : 100px 24px 60px;
+    }
+
+    .article-sidebar { position: static; }
+    .article-toc { display: none; }
+}
+
+@media (max-width: 560px) {
+    .article-layout {
+        padding: 88px 16px 48px;
+        gap    : 32px;
+    }
+
+    .article-title {
+        font-size: clamp(1.65rem, 9vw, 2.2rem);
+    }
+
+    .article-meta,
+    .article-breadcrumb {
+        flex-wrap: wrap;
+    }
+
+    .article-img--hero {
+        aspect-ratio: 4 / 3;
+    }
+}

@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Virtual environments
+.venv
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Frontend (we build fresh inside Docker)
+frontend/node_modules
+frontend/dist
+
+# Logs
+*.log
+supabase_logs.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data / training (not needed for runtime)
+data/
+ml_worker/
+
+# Backend caches
+backend/__pycache__/
+backend/.idea/
+backend/*.pyc
+backend/*.pyo

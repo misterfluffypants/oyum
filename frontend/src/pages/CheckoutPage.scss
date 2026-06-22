@@ -1,0 +1,784 @@
+@use '../styles/variables' as *;
+
+// ─── Page shell ───────────────────────────────────────────────────────────────
+
+.checkout-page {
+  display       : flex;
+  flex-direction: column;
+  min-height    : 100svh;
+  background    : $color-background;
+}
+
+// ─── Sticky header ────────────────────────────────────────────────────────────
+
+.co-header {
+  position       : sticky;
+  top            : 0;
+  z-index        : 50;
+  display        : flex;
+  align-items    : center;
+  height         : 56px;
+  padding        : 0 20px;
+  background     : rgba(14,14,14,0.93);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom  : 1px solid rgba($color-text, 0.07);
+
+  &__back {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    width           : 40px;
+    height          : 40px;
+    border          : none;
+    background      : transparent;
+    color           : rgba($color-text, 0.60);
+    border-radius   : 50%;
+    cursor          : pointer;
+    flex-shrink     : 0;
+    transition      : color 0.18s, background 0.18s;
+
+    &:hover {
+      color      : $color-text;
+      background : rgba($color-text, 0.08);
+    }
+  }
+
+  // Logo — always centred regardless of left/right content
+  &__logo {
+    position    : absolute;
+    left        : 50%;
+    transform   : translateX(-50%);
+    font-family : $font-logo;
+    font-size   : 1rem;
+    color       : $color-text-strong;
+    letter-spacing: 0.6px;
+    pointer-events: none;
+  }
+
+  &__steps {
+    display    : flex;
+    align-items: center;
+    gap        : 7px;
+    margin-left: auto;
+  }
+
+  &__step-dot {
+    width        : 7px;
+    height       : 7px;
+    border-radius: 50%;
+    background   : rgba($color-text, 0.18);
+    transition   : background 0.25s;
+
+    &.is-active { background: $color-primary; }
+    &.is-done   { background: $color-success;  }
+  }
+}
+
+// ─── Stepper with labels ───────────────────────────────────────────────────────
+
+.co-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: $radius-pill;
+    font-family: $font-main;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: rgba($color-text, 0.35);
+    transition: color 0.25s, background 0.25s;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba($color-text, 0.18);
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    &.is-done {
+      color: rgba($color-success, 0.85);
+      &::before { background: $color-success; }
+    }
+
+    &.is-active {
+      color: $color-text-strong;
+      background: rgba($color-primary, 0.10);
+      &::before { background: $color-primary; }
+    }
+  }
+
+  &__line {
+    width: 24px;
+    height: 1px;
+    background: rgba($color-text, 0.10);
+    flex-shrink: 0;
+  }
+}
+
+.co-stepper-mobile {
+  display: none;
+  margin-left: auto;
+  font-family: $font-main;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $color-text-strong;
+  white-space: nowrap;
+
+  &__num {
+    color: $color-primary;
+  }
+}
+
+// ─── Body: centres content ────────────────────────────────────────────────────
+
+.co-body {
+  flex            : 1;
+  display         : flex;
+  align-items     : flex-start;
+  justify-content : center;
+  padding         : 44px 24px 80px;
+}
+
+// ─── Generic step wrapper ─────────────────────────────────────────────────────
+
+.co-step {
+  width          : min(100%, 460px);
+  display        : flex;
+  flex-direction : column;
+  gap            : 20px;
+  animation      : fadeInUp 0.35s ease;
+
+  h2 {
+    font-family : $font-main;
+    font-size   : 1.65rem;
+    font-weight : 800;
+    color       : $color-text-strong;
+    line-height : 1.15;
+  }
+
+  // Centred layout used for processing / success / failure
+  &--center {
+    align-items: center;
+    text-align : center;
+    gap        : 18px;
+
+    h2 { font-size: 1.8rem; }
+
+    p {
+      font-family : $font-main;
+      font-size   : 0.95rem;
+      color       : rgba($color-text, 0.65);
+      line-height : 1.55;
+      max-width   : 320px;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─── Plan card (order-review) ─────────────────────────────────────────────────
+
+.co-plan-card {
+  padding       : 20px;
+  border        : 1px solid rgba($color-text, 0.09);
+  border-radius : $radius-card;
+  background    : $color-surface;
+  display       : flex;
+  flex-direction: column;
+  gap           : 10px;
+
+  &__header {
+    display    : flex;
+    align-items: center;
+    gap        : 10px;
+  }
+
+  &__name {
+    font-family : $font-main;
+    font-size   : 1.2rem;
+    font-weight : 800;
+    color       : $color-primary;
+  }
+
+  &__badge {
+    padding      : 2px 10px;
+    border-radius: $radius-pill;
+    background   : rgba($color-success, 0.15);
+    color        : $color-success;
+    font-family  : $font-main;
+    font-size    : 0.72rem;
+    font-weight  : 700;
+    letter-spacing: 0.4px;
+  }
+
+  &__sub {
+    font-family : $font-main;
+    font-size   : 0.83rem;
+    color       : rgba($color-text, 0.48);
+  }
+
+  &__features {
+    list-style  : none;
+    display     : flex;
+    flex-direction: column;
+    gap         : 7px;
+    padding-top : 12px;
+    border-top  : 1px solid rgba($color-text, 0.07);
+
+    li {
+      font-family  : $font-main;
+      font-size    : 0.85rem;
+      color        : rgba($color-text, 0.62);
+      padding-left : 14px;
+      position     : relative;
+
+      &::before {
+        content  : '·';
+        position : absolute;
+        left     : 4px;
+        color    : $color-primary;
+      }
+    }
+  }
+}
+
+// ─── Billing toggle ───────────────────────────────────────────────────────────
+
+.co-billing-toggle {
+  display      : flex;
+  border-radius: $radius-card;
+  background   : $color-surface-2;
+  border       : 1px solid rgba($color-text, 0.07);
+  overflow     : hidden;
+
+  button {
+    flex           : 1;
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    gap            : 8px;
+    padding        : 11px 14px;
+    border         : none;
+    background     : transparent;
+    color          : rgba($color-text, 0.50);
+    font-family    : $font-main;
+    font-size      : 0.88rem;
+    font-weight    : 700;
+    cursor         : pointer;
+    transition     : background 0.18s, color 0.18s;
+
+    &.is-active {
+      background: $color-primary;
+      color     : #fff;
+    }
+  }
+
+  &__badge {
+    padding      : 2px 7px;
+    border-radius: $radius-pill;
+    background   : rgba($color-success, 0.20);
+    color        : $color-success;
+    font-size    : 0.7rem;
+    font-weight  : 700;
+  }
+}
+
+// ─── Price row ────────────────────────────────────────────────────────────────
+
+.co-price-row {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 16px 20px;
+  border-radius  : $radius-card;
+  background     : $color-surface;
+  border         : 1px solid rgba($color-text, 0.07);
+
+  > span {
+    font-family : $font-main;
+    font-size   : 0.92rem;
+    color       : rgba($color-text, 0.55);
+  }
+
+  &__right {
+    display    : flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap        : 2px;
+
+    strong {
+      font-family : $font-main;
+      font-size   : 1.4rem;
+      font-weight : 800;
+      color       : $color-text-strong;
+    }
+
+    small {
+      font-family : $font-main;
+      font-size   : 0.75rem;
+      color       : rgba($color-text, 0.40);
+    }
+  }
+}
+
+// ─── Secure note ─────────────────────────────────────────────────────────────
+
+.co-secure-note {
+  display    : flex;
+  align-items: center;
+  justify-content: center;
+  gap        : 6px;
+  font-family: $font-main;
+  font-size  : 0.78rem;
+  color      : rgba($color-text, 0.32);
+
+  svg { flex-shrink: 0; opacity: 0.55; }
+}
+
+// ─── Payment form ─────────────────────────────────────────────────────────────
+
+.co-form {
+  display       : flex;
+  flex-direction: column;
+  gap           : 16px;
+}
+
+.co-field {
+  display       : flex;
+  flex-direction: column;
+  gap           : 7px;
+
+  label {
+    font-family   : $font-main;
+    font-size     : 0.76rem;
+    font-weight   : 700;
+    color         : rgba($color-text, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  input {
+    width        : 100%;
+    height       : 50px;
+    padding      : 0 14px;
+    background   : $color-surface-2;
+    border       : 1px solid rgba($color-text, 0.09);
+    border-radius: $radius-card;
+    color        : $color-text;
+    font-family  : $font-main;
+    font-size    : 1rem;
+    transition   : border-color 0.18s, box-shadow 0.18s;
+
+    &::placeholder { color: rgba($color-text, 0.25); }
+
+    &:focus {
+      outline    : none;
+      border-color: rgba($color-primary, 0.55);
+      box-shadow : 0 0 0 3px rgba($color-primary, 0.10);
+    }
+  }
+}
+
+.co-field-row {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 12px;
+}
+
+// Card number with icon overlay
+.co-card-input {
+  position: relative;
+
+  input {
+    padding-right: 52px;
+    font-family  : 'Courier New', Courier, monospace;
+    letter-spacing: 0.08em;
+  }
+
+  &__icon {
+    position      : absolute;
+    right         : 10px;
+    top           : 50%;
+    transform     : translateY(-50%);
+    pointer-events: none;
+    opacity       : 0.70;
+  }
+}
+
+// Inline error
+.co-error {
+  padding      : 11px 15px;
+  border-radius: $radius-card;
+  background   : rgba($color-danger, 0.10);
+  border       : 1px solid rgba($color-danger, 0.28);
+  color        : $color-danger;
+  font-family  : $font-main;
+  font-size    : 0.85rem;
+  font-weight  : 600;
+  line-height  : 1.4;
+  animation    : shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+// Demo test card hint
+.co-test-hint {
+  padding      : 12px 15px;
+  border-radius: $radius-card;
+  background   : rgba($color-primary, 0.06);
+  border       : 1px solid rgba($color-primary, 0.14);
+  color        : rgba($color-text, 0.50);
+  font-family  : $font-main;
+  font-size    : 0.77rem;
+  line-height  : 1.7;
+
+  strong { color: rgba($color-text, 0.70); }
+
+  code {
+    font-family   : 'Courier New', Courier, monospace;
+    color         : $color-primary;
+    font-size     : 0.80rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Order summary line below Pay button
+.co-summary-line {
+  display        : flex;
+  justify-content: space-between;
+  align-items    : center;
+  font-family    : $font-main;
+  font-size      : 0.83rem;
+  color          : rgba($color-text, 0.38);
+
+  strong { color: rgba($color-text, 0.55); font-weight: 700; }
+}
+
+// ─── Processing spinner ───────────────────────────────────────────────────────
+
+.co-spinner {
+  width           : 52px;
+  height          : 52px;
+  border          : 3px solid rgba($color-primary, 0.18);
+  border-top-color: $color-primary;
+  border-radius   : 50%;
+  animation       : coSpin 0.85s linear infinite;
+}
+
+@keyframes coSpin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Success animated checkmark ───────────────────────────────────────────────
+
+.co-success-icon {
+  width : 80px;
+  height: 80px;
+  color : $color-success;
+
+  circle {
+    stroke-dasharray : 166;
+    stroke-dashoffset: 166;
+    animation        : coCircle 0.65s ease forwards;
+  }
+
+  polyline {
+    stroke-dasharray : 48;
+    stroke-dashoffset: 48;
+    animation        : coCheck 0.40s 0.55s ease forwards;
+  }
+}
+
+@keyframes coCircle { to { stroke-dashoffset: 0; } }
+@keyframes coCheck  { to { stroke-dashoffset: 0; } }
+
+.co-tx-id {
+  font-family   : 'Courier New', Courier, monospace;
+  font-size     : 0.76rem;
+  color         : rgba($color-text, 0.28);
+  letter-spacing: 0.03em;
+}
+
+.co-success-credits {
+  display      : flex;
+  align-items  : center;
+  gap          : 8px;
+  padding      : 10px 18px;
+  border-radius: $radius-pill;
+  background   : rgba($color-success, 0.10);
+  border       : 1px solid rgba($color-success, 0.24);
+  color        : $color-success;
+  font-family  : $font-main;
+  font-size    : 0.88rem;
+  font-weight  : 700;
+}
+
+// ─── Failure icon ─────────────────────────────────────────────────────────────
+
+.co-fail-icon {
+  display      : grid;
+  place-items  : center;
+  width        : 80px;
+  height       : 80px;
+  border-radius: 50%;
+  background   : rgba($color-danger, 0.10);
+  border       : 2px solid rgba($color-danger, 0.36);
+  color        : $color-danger;
+  font-size    : 2.1rem;
+  font-weight  : 700;
+  line-height  : 1;
+}
+
+// ─── Ghost text button ────────────────────────────────────────────────────────
+
+.co-link-btn {
+  background     : transparent;
+  border         : none;
+  color          : rgba($color-text, 0.40);
+  font-family    : $font-main;
+  font-size      : 0.88rem;
+  cursor         : pointer;
+  text-decoration: underline;
+  transition     : color 0.18s;
+
+  &:hover { color: rgba($color-text, 0.75); }
+}
+
+// ─── Payment method selector ──────────────────────────────────────────────────
+
+.co-method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.co-method-tile {
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  gap           : 12px;
+  padding       : 22px 16px 18px;
+  border        : 1px solid rgba($color-text, 0.09);
+  border-radius : $radius-card;
+  background    : $color-surface;
+  cursor        : pointer;
+  transition    : border-color 0.18s, background 0.18s, transform 0.15s;
+  text-align    : center;
+
+  &:hover {
+    background  : $color-surface-2;
+    transform   : translateY(-2px);
+  }
+
+  &:active { transform: translateY(0); }
+
+  &__logo {
+    display     : flex;
+    align-items : center;
+    justify-content: center;
+    height      : 40px;
+
+    &--paypal { height: 28px; }
+  }
+
+  &__text {
+    display       : flex;
+    flex-direction: column;
+    gap           : 4px;
+  }
+
+  &__label {
+    font-family : $font-main;
+    font-size   : 0.92rem;
+    font-weight : 700;
+    color       : $color-text-strong;
+  }
+
+  &__sub {
+    font-family: $font-main;
+    font-size  : 0.74rem;
+    color      : rgba($color-text, 0.42);
+  }
+
+  // Stripe variant — purple border on hover
+  &--stripe:hover { border-color: rgba($color-primary, 0.55); }
+
+  // PayPal variant — gold border on hover
+  &--paypal:hover { border-color: rgba(#FFC439, 0.65); }
+}
+
+// "Powered by Stripe ⚡" badge
+.co-stripe-badge {
+  padding      : 2px 8px;
+  border-radius: $radius-pill;
+  background   : rgba($color-primary, 0.10);
+  border       : 1px solid rgba($color-primary, 0.20);
+  color        : rgba($color-primary, 0.90);
+  font-family  : $font-main;
+  font-size    : 0.68rem;
+  font-weight  : 700;
+  letter-spacing: 0.3px;
+  white-space  : nowrap;
+}
+
+// ─── PayPal mock panel ────────────────────────────────────────────────────────
+
+.co-paypal-panel {
+  width        : min(100%, 400px);
+  border-radius: 12px;
+  overflow     : hidden;
+  border       : 1px solid rgba($color-text, 0.08);
+  box-shadow   : 0 8px 40px rgba(0,0,0,0.45);
+
+  &__header {
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    padding        : 22px 24px;
+    background     : #003087;      // PayPal deep blue
+  }
+
+  &__body {
+    display       : flex;
+    flex-direction: column;
+    align-items   : center;
+    gap           : 14px;
+    padding       : 28px 28px 24px;
+    background    : $color-surface;
+    text-align    : center;
+  }
+
+  &__paying-to {
+    font-family: $font-main;
+    font-size  : 0.88rem;
+    color      : rgba($color-text, 0.55);
+    margin     : 0;
+
+    strong { color: $color-text-strong; }
+  }
+
+  &__amount {
+    font-family : $font-main;
+    font-size   : 2.2rem;
+    font-weight : 800;
+    color       : $color-text-strong;
+    line-height : 1;
+  }
+
+  &__plan {
+    font-family : $font-main;
+    font-size   : 0.82rem;
+    color       : rgba($color-text, 0.42);
+    margin      : 0;
+  }
+
+  &__footer {
+    font-family : $font-main;
+    font-size   : 0.72rem;
+    color       : rgba($color-text, 0.25);
+    margin      : 0;
+  }
+}
+
+// PayPal gold CTA button
+.co-paypal-btn {
+  width        : 100%;
+  padding      : 14px 24px;
+  border       : none;
+  border-radius: $radius-pill;
+  background   : #FFC439;    // PayPal gold
+  color        : #111;
+  font-family  : $font-main;
+  font-size    : 1rem;
+  font-weight  : 800;
+  cursor       : pointer;
+  transition   : filter 0.18s, transform 0.15s;
+  letter-spacing: 0.2px;
+
+  &:hover  { filter: brightness(1.08); transform: scale(1.02); }
+  &:active { transform: scale(0.99); }
+}
+
+// ─── Provider badge in SuccessStep ────────────────────────────────────────────
+
+.co-provider-badge {
+  display      : inline-flex;
+  align-items  : center;
+  gap          : 5px;
+  padding      : 3px 12px;
+  border-radius: $radius-pill;
+  font-family  : $font-main;
+  font-size    : 0.76rem;
+  font-weight  : 700;
+  letter-spacing: 0.3px;
+
+  &--stripe {
+    background: rgba($color-primary, 0.13);
+    color     : $color-primary;
+    border    : 1px solid rgba($color-primary, 0.25);
+  }
+
+  &--paypal {
+    background: rgba(#FFC439, 0.14);
+    color     : #b8880a;
+    border    : 1px solid rgba(#FFC439, 0.35);
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+
+@media (max-width: 600px) {
+  .co-body              { padding: 28px 16px 60px; }
+  .co-field-row         { grid-template-columns: 1fr; }
+  .co-method-grid       { grid-template-columns: 1fr; }
+  .co-step h2           { font-size: 1.4rem; }
+  .co-step--center h2   { font-size: 1.5rem; }
+  .co-paypal-panel__amount { font-size: 1.8rem; }
+
+  .co-stepper           { display: none; }
+  .co-stepper-mobile    { display: block; }
+
+  .co-header {
+    height: 64px;
+    padding: 0 14px;
+
+    &__back {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__logo {
+      font-size: 1.55rem;
+    }
+  }
+
+  .co-method-tile {
+    padding: 18px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 14px;
+
+    &__logo { height: 32px; }
+    &__logo--paypal { height: 22px; }
+  }
+}

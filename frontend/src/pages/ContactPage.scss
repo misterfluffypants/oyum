@@ -1,0 +1,245 @@
+@use '../styles/variables' as *;
+
+.contact-page {
+    min-height    : 100svh;
+    background    : $color-background;
+    color         : $color-text;
+    font-family   : $font-main;
+    display       : flex;
+    flex-direction: column;
+}
+
+// ─── Contact form section ─────────────────────────────────────────────────────
+.contact-form-section {
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    padding        : 120px 24px 64px;
+    max-width      : 760px;
+    width          : 100%;
+    margin         : 0 auto;
+
+    &__title {
+        font-family   : $font-logo;
+        font-size     : clamp(1.8rem, 4vw, 2.8rem);
+        font-weight   : 400;
+        color         : $color-text-strong;
+        text-transform: uppercase;
+        letter-spacing: 0.64px;
+        text-align    : center;
+        margin-bottom : 40px;
+    }
+
+    &__success {
+        font-size  : 1rem;
+        color      : $color-success;
+        text-align : center;
+        line-height: 1.6;
+        padding    : 24px;
+        border     : 1px solid rgba($color-success, 0.30);
+        border-radius: $radius-card;
+        background : rgba($color-success, 0.06);
+    }
+}
+
+// ─── Contact form ─────────────────────────────────────────────────────────────
+.contact-form {
+    display       : flex;
+    flex-direction: column;
+    gap           : 20px;
+    width         : 100%;
+
+    &__row {
+        display              : grid;
+        grid-template-columns: 1fr 1fr;
+        gap                  : 16px;
+    }
+
+    &__submit {
+        align-self   : center;
+        padding      : 13px 36px;
+        background   : $color-surface;
+        color        : $color-text;
+        border       : 1px solid rgba($color-text, 0.20);
+        border-radius: $radius-card;
+        font-family  : $font-main;
+        font-size    : 0.95rem;
+        font-weight  : 600;
+        cursor       : pointer;
+        transition   : background 0.2s, border-color 0.2s, color 0.2s;
+
+        &:hover:not(:disabled) {
+            background  : rgba($color-text, 0.08);
+            border-color: rgba($color-text, 0.40);
+            color       : $color-text-strong;
+        }
+
+        &:disabled { opacity: 0.55; cursor: not-allowed; }
+    }
+}
+
+// ─── Floating-label field ──────────────────────────────────────────────────────
+.cf-field {
+    position: relative;
+    display : flex;
+    flex-direction: column;
+
+    input,
+    textarea {
+        background   : $color-surface;
+        border       : none;
+        border-radius: $radius-card;
+        color        : $color-text;
+        font-family  : $font-main;
+        font-size    : 1rem;
+        padding      : 24px 14px 8px;
+        outline      : none;
+        resize       : none;
+        width        : 100%;
+
+        &:focus-visible { outline: none; }
+    }
+
+    textarea { min-height: 130px; resize: none; }
+
+    // Floating label
+    label {
+        position  : absolute;
+        top       : 16px;
+        left      : 14px;
+        font-family: $font-main;
+        font-size : 0.92rem;
+        color     : rgba($color-text, 0.38);
+        pointer-events: none;
+        transform-origin: left top;
+        transition: transform 0.22s ease, color 0.22s ease, font-size 0.22s ease;
+    }
+
+    // Slide label up when focused or has value
+    input:focus    + label,
+    input:not(:placeholder-shown) + label,
+    textarea:focus + label,
+    textarea:not(:placeholder-shown) + label {
+        transform : translateY(-16px);
+        font-size : 0.72rem;
+        color     : $color-primary;
+    }
+
+    // Error state
+    &--error {
+        input, textarea {
+            box-shadow: inset 0 0 0 1px $color-danger;
+        }
+        label           { color: $color-danger; }
+        input:focus + label,
+        input:not(:placeholder-shown) + label,
+        textarea:focus + label,
+        textarea:not(:placeholder-shown) + label { color: $color-danger; }
+    }
+
+    &__error {
+        font-family: $font-main;
+        font-size  : 0.72rem;
+        color      : $color-danger;
+        margin-top : 4px;
+    }
+
+    &--textarea label { top: 22px; left: 14px; }
+}
+
+// ─── FAQ section ─────────────────────────────────────────────────────────────
+.faq-section {
+    position  : relative;
+    padding   : 0 60px 80px;
+    max-width : 1200px;
+    width     : 100%;
+    margin    : 0 auto;
+    overflow  : hidden;
+
+    &__banner {
+        font-family   : $font-logo;
+        font-size     : clamp(7rem, 18vw, 14rem);
+        font-weight   : 400;
+        color         : rgba($color-text, 0.08);
+        text-align    : left;
+        line-height   : 1;
+        margin-bottom : 20px;
+        user-select   : none;
+        pointer-events: none;
+    }
+}
+
+// ─── FAQ accordion ────────────────────────────────────────────────────────────
+.faq-list {
+    list-style: none;
+    display   : flex;
+    flex-direction: column;
+}
+
+.faq-item {
+    border-top: 1px solid rgba($color-text, 0.10);
+
+    &:last-child { border-bottom: 1px solid rgba($color-text, 0.10); }
+
+    &__trigger {
+        display        : flex;
+        align-items    : center;
+        justify-content: space-between;
+        width          : 100%;
+        padding        : 24px 0;
+        background     : transparent;
+        border         : none;
+        cursor         : pointer;
+        text-align     : left;
+        gap            : 16px;
+    }
+
+    &__question {
+        font-family: $font-main;
+        font-size  : 1.2rem;
+        font-weight: 600;
+        color      : $color-text-strong;
+        line-height: 1.3;
+    }
+
+    &__icon {
+        font-size  : 1.5rem;
+        color      : $color-primary;
+        line-height: 1;
+        flex-shrink: 0;
+        transition : transform 0.2s;
+
+        .faq-item__trigger.is-open & { transform: rotate(0deg); }
+    }
+
+    &__answer {
+        font-size     : 0.92rem;
+        line-height   : 1.7;
+        color         : rgba($color-text, 0.60);
+        max-height    : 0;
+        overflow      : hidden;
+        padding-bottom: 0;
+        transition    : max-height 0.35s ease, padding-bottom 0.35s ease;
+    }
+
+    &--open &__answer {
+        max-height    : 600px;
+        padding-bottom: 20px;
+    }
+
+    &__answer {
+        p + p { margin-top: 10px; }
+        a { color: $color-primary; text-decoration: underline; }
+    }
+}
+
+.contact-form-section__send-error {
+    font-size : 0.78rem;
+    color     : $color-danger;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .contact-form__row { grid-template-columns: 1fr; }
+    .faq-section       { padding: 0 20px 60px; }
+}

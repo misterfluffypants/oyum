@@ -1,0 +1,18 @@
+# ── Web framework & server ──────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# ── Data validation ─────────────────────────────────────────
+pydantic>=2.7.0
+
+# ── ML / Diffusion (SDXL + LoRA) ──────────────────────────
+torch>=2.2.0
+diffusers>=0.25.0
+transformers>=4.38.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+peft>=0.9.0
+
+# ── Image & array processing ──────────────────────────────
+Pillow>=10.0.0
+numpy>=1.26.0

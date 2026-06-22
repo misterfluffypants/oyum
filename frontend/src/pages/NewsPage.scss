@@ -1,0 +1,163 @@
+@use '../styles/variables' as *;
+
+.news-page {
+    min-height     : 100svh;
+    background     : $color-background;
+    color          : $color-text;
+    font-family    : $font-main;
+    display        : flex;
+    flex-direction : column;
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.news-hero {
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    text-align     : center;
+    padding        : 140px 24px 60px;
+
+    &__title {
+        font-family   : $font-logo;
+        font-size     : clamp(2.8rem, 7vw, 5rem);
+        font-weight   : 400;
+        color         : $color-text-strong;
+        text-transform: uppercase;
+        letter-spacing: 0.64px;
+        line-height   : 1.1;
+        margin-bottom : 20px;
+    }
+
+    &__sub {
+        font-size    : 1rem;
+        color        : rgba($color-text, 0.65);
+        line-height  : 1.6;
+        max-width    : 560px;
+        margin-bottom: 48px;
+    }
+
+    &__brand { color: $color-primary; }
+
+    &__admin-btn {
+        margin-top   : 20px;
+        padding      : 9px 22px;
+        background   : rgba($color-primary, 0.14);
+        border       : 1px solid rgba($color-primary, 0.40);
+        border-radius: $radius-pill;
+        color        : $color-primary;
+        font-family  : $font-main;
+        font-size    : 0.88rem;
+        font-weight  : 700;
+        cursor       : pointer;
+        transition   : background 0.2s;
+        &:hover { background: rgba($color-primary, 0.24); }
+    }
+}
+
+// ─── Filters ─────────────────────────────────────────────────────────────────
+.news-filters {
+    display      : flex;
+    gap          : 12px;
+    flex-wrap    : wrap;
+    justify-content: center;
+
+    &__btn {
+        padding      : 10px 28px;
+        border       : 1px solid rgba($color-text, 0.18);
+        border-radius: $radius-pill;
+        background   : transparent;
+        color        : rgba($color-text, 0.65);
+        font-family  : $font-main;
+        font-size    : 0.9rem;
+        font-weight  : 600;
+        cursor       : pointer;
+        transition   : background 0.2s, color 0.2s, border-color 0.2s;
+
+        &:hover {
+            background  : rgba($color-text, 0.06);
+            border-color: rgba($color-text, 0.35);
+            color       : $color-text;
+        }
+
+        &.is-active {
+            background  : $color-primary;
+            border-color: $color-primary;
+            color       : #fff;
+        }
+    }
+}
+
+// ─── Article grid ─────────────────────────────────────────────────────────────
+.news-grid {
+    display              : grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap                  : 28px;
+    padding              : 60px 60px 80px;
+    max-width            : 1200px;
+    width                : 100%;
+    margin               : 0 auto;
+    flex                 : 1;
+}
+
+// ─── Article card ─────────────────────────────────────────────────────────────
+.news-card {
+    display       : flex;
+    flex-direction: column;
+    background    : transparent;
+    border        : none;
+    border-radius : $radius-card;
+    cursor        : pointer;
+    text-align    : left;
+    padding       : 0;
+    transition    : transform 0.2s;
+
+    &:hover { transform: translateY(-4px); }
+
+    &__thumb {
+        width              : 100%;
+        aspect-ratio       : 16 / 9;
+        background-color   : $color-surface-2;
+        background-size    : cover;
+        background-position: center;
+        border-radius      : $radius-card;
+        margin-bottom      : 16px;
+    }
+
+    &__body {
+        display       : flex;
+        flex-direction: column;
+        gap           : 8px;
+    }
+
+    &__tag {
+        font-size     : 0.7rem;
+        font-weight   : 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color         : $color-primary;
+    }
+
+    &__title {
+        font-family   : $font-logo;
+        font-size     : clamp(1.2rem, 2vw, 1.6rem);
+        font-weight   : 400;
+        color         : $color-text-strong;
+        text-transform: uppercase;
+        line-height   : 1.15;
+    }
+
+    &__excerpt {
+        font-size  : 0.85rem;
+        color      : rgba($color-text, 0.55);
+        line-height: 1.5;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .news-grid { grid-template-columns: repeat(2, 1fr); padding: 40px 24px 60px; }
+}
+
+@media (max-width: 560px) {
+    .news-grid { grid-template-columns: 1fr; padding: 32px 20px 48px; }
+}
